@@ -127,7 +127,9 @@ class ScoringTests(unittest.TestCase):
     def setUp(self):
         self.answer = copy.deepcopy(GOLD)
 
-    def score(self, *, simulate=True, judge_results=None, reference=None):
+    def score(self, *, simulate=None, judge_results=None, reference=None):
+        if simulate is None:
+            simulate = judge_results is None
         return score_answer(self.answer, reference or REFERENCE,
                             simulate_judges=simulate, judge_results=judge_results)
 
@@ -298,6 +300,32 @@ class ScoringTests(unittest.TestCase):
         self.assertEqual(result["events"]["rule_a_rejections"], [
             {"prediction_index": index, "reasons": ["conflicting_labels"]} for index in (0, 1)
         ])
+
+    def test_offset_same_unit_harmonics_within_0_80s_are_both_rejected(self):
+        natural = self.answer["part_b"]["events"][0]
+        middle = (natural["start_sec"] + natural["end_sec"]) / 2
+        self.answer["part_b"]["events"] = [
+            event(middle - 0.30, middle - 0.20, "自然泛音"),
+            event(middle + 0.20, middle + 0.30, "人工泛音"),
+        ]
+        result = self.score()
+        self.assertEqual(result["events"]["matches"], [])
+        self.assertEqual(result["events"]["false_positive_indices"], [0, 1])
+        self.assertEqual(
+            {row["prediction_index"] for row in result["events"]["rule_a_rejections"]},
+            {0, 1},
+        )
+
+    def test_python_api_rejects_mixed_simulate_and_judge_results_and_missing_events_json(self):
+        mixed = score_answer(self.answer, REFERENCE, simulate_judges=True,
+                             judge_results={f"U2E_C{i}": "TRUE" for i in range(1, 6)})
+        self.assertEqual((mixed["status"], mixed["final_score"]), ("EVAL_ERROR", None))
+        with tempfile.TemporaryDirectory(dir=WORKSPACE) as tmp:
+            broken = Path(tmp) / "broken_task"
+            shutil.copytree(TASK, broken)
+            (broken / "private" / "part_b_events_gt.json").unlink()
+            with self.assertRaises(FileNotFoundError):
+                Reference.load(broken)
 
     def test_hedged_predictions_both_count_as_fp(self):
         rows = self.answer["part_b"]["events"]
@@ -730,7 +758,7 @@ class AudioIntegrationTests(unittest.TestCase):
             shutil.copyfile(TASK / "input" / name, dsp_sandbox / "input" / name)
         audio_only = run_erhu_dsp_baseline(dsp_sandbox)
         self.assertEqual(audio_only, read_json(work / "erhu_dsp.answer.json"))
-        self.assertNotIn("q5_verdict", audio_only["part_c_decisions"])
+        self.assertEqual(audio_only["part_c_decisions"]["q5_verdict"], "直接忽略放行")
 
     def test_astra_white_box_dsp_stays_within_score_limit(self):
         with patch("apau_erhu.erhu_dsp._slot_label", side_effect=astra_slot_label):

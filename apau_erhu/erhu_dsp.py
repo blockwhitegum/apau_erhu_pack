@@ -344,6 +344,6 @@ def run_erhu_dsp_baseline(task_dir: Path | str) -> dict:
             "q2_verdict": "以DSP为准",
             "q3_verdict": "退回重分大类",
             "q4_verdict": "仅修映射重发" if inversion else "直接忽略放行",
-            # q5 depends on hypothetical source faults and backup availability.
+            "q5_verdict": "直接忽略放行",
         },
     }

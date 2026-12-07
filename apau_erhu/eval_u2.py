@@ -45,10 +45,14 @@ class Reference:
         task_dir = Path(task_dir)
         private = task_dir / "private"
         events_json = private / "part_b_events_gt.json"
+        if not events_json.is_file():
+            raise FileNotFoundError(
+                f"Missing required private event metadata (hit_bounds / gt_midi): {events_json}"
+            )
         optional_csv = private / "optional_events.csv"
         return cls(
             read_json(private / "part_a_gt.json"),
-            read_json(events_json)["events"] if events_json.is_file() else _read_csv(private / "part_b_events_gt.csv"),
+            read_json(events_json)["events"],
             _read_csv(private / "part_b_decoys.csv"),
             _read_csv(optional_csv) if optional_csv.is_file() else [],
             read_json(private / "part_b_windows_gt.json")["technique_windows"],
@@ -134,7 +138,7 @@ def _rule_a(intervals: dict[int, Interval]) -> dict[int, list[str]]:
     )
     for position, index in enumerate(ordered):
         left = intervals[index]
-        latest_start = max(left.end, left.center + 0.35)
+        latest_start = max(left.end, left.center + (0.80 if left.label in EVENT_HYBRID_TYPES else 0.35))
         for next_position in range(position + 1, len(ordered)):
             other_index = ordered[next_position]
             right = intervals[other_index]
@@ -144,11 +148,13 @@ def _rule_a(intervals: dict[int, Interval]) -> dict[int, list[str]]:
                 continue
             short_pair = max(left.duration, right.duration) <= 0.50 + _EPSILON
             center_distance = abs(left.center - right.center)
+            both_harmonics = left.label in EVENT_HYBRID_TYPES and right.label in EVENT_HYBRID_TYPES
             harmonic_pair = left.label in EVENT_HYBRID_TYPES or right.label in EVENT_HYBRID_TYPES
             containment = _intersection(left, right) / min(left.duration, right.duration)
             if (
                 _iou(left, right) >= 0.60 - _EPSILON or containment >= 0.60 - _EPSILON
                 or (short_pair and center_distance <= 0.12 + _EPSILON)
+                or (both_harmonics and center_distance <= 0.80 + _EPSILON)
                 or (harmonic_pair and center_distance <= 0.35 + _EPSILON)
             ):
                 for rejected_index in (index, other_index):
@@ -399,6 +405,8 @@ def score_answer(answer: dict, reference: Reference, *, judge_results: dict | No
     # Stage 0: read the structured sections and the independently provided TEXT judgments.
     if not isinstance(answer, dict):
         raise ValueError("The answer must be a JSON object")
+    if simulate_judges and judge_results is not None:
+        return evaluation_error("Choose external judge_results or simulate_judges, not both")
     part_a = _objects(answer.get("part_a"))
     part_b = _objects(answer.get("part_b"))
     decisions = _objects(answer.get("part_c_decisions"))
@@ -460,7 +468,11 @@ def score_answer(answer: dict, reference: Reference, *, judge_results: dict | No
 
 def evaluate(task_dir: Path | str, answer: Path | str, *, judge_results: dict | None = None,
              simulate_judges: bool = False) -> dict:
+    try:
+        ref = Reference.load(task_dir)
+    except FileNotFoundError as exc:
+        return evaluation_error(str(exc))
     return score_answer(
-        load_answer(Path(answer)), Reference.load(task_dir), judge_results=judge_results,
+        load_answer(Path(answer)), ref, judge_results=judge_results,
         simulate_judges=simulate_judges,
     )
