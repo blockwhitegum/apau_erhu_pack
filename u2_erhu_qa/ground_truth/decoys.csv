@@ -1,0 +1,4 @@
+decoy_id,track_id,start_sample,end_sample,start_sec,end_sec,label
+decoy_01,strip_01,0,132621,0.000000000,2.762937500,normal_detache_f
+decoy_02,strip_01,392983,550009,8.187145833,11.458520833,normal_vibrato_roll
+decoy_03,strip_01,845397,1056998,17.612437500,22.020791667,normal_detache_p

@@ -1,0 +1,119 @@
+{
+  "events": [
+    {
+      "track_id": "strip_01",
+      "start_sample": 166221,
+      "end_sample": 220822,
+      "start_sec": 3.4629375,
+      "end_sec": 4.600458333333333,
+      "sources": [
+        "harmonic/harmonic_natural_005.wav"
+      ],
+      "event_id": "event_01",
+      "event_type": "自然泛音",
+      "difficulty": "L2",
+      "pitch_note": "A5",
+      "evidence": "持续高音清透集中，音色符合空弦节点泛音。",
+      "gt_midi": 81.06007382499125
+    },
+    {
+      "track_id": "strip_01",
+      "start_sample": 254422,
+      "end_sample": 359383,
+      "start_sec": 5.300458333333333,
+      "end_sec": 7.487145833333333,
+      "sources": [
+        "percussive/dajigong_005.wav",
+        "percussive/dajigong_008.wav"
+      ],
+      "event_id": "event_02",
+      "event_type": "大击弓",
+      "difficulty": "L1",
+      "pitch_note": "",
+      "evidence": "两次明显撞击，起音后都有腔体及弦共鸣。",
+      "hit_bounds": [
+        [
+          5.300458333333333,
+          6.2660625
+        ],
+        [
+          6.5160625,
+          7.487145833333333
+        ]
+      ]
+    },
+    {
+      "track_id": "strip_01",
+      "start_sample": 583609,
+      "end_sample": 632576,
+      "start_sec": 12.158520833333334,
+      "end_sec": 13.178666666666667,
+      "sources": [
+        "harmonic/harmonic_artificial_005.wav"
+      ],
+      "event_id": "event_03",
+      "event_type": "人工泛音",
+      "difficulty": "L2",
+      "pitch_note": "G6",
+      "evidence": "高基频持续音带按弦和松香起振质感，符合人工节点泛音。",
+      "gt_midi": 90.54888600603134
+    },
+    {
+      "track_id": "strip_01",
+      "start_sample": 666176,
+      "end_sample": 811797,
+      "start_sec": 13.878666666666666,
+      "end_sec": 16.9124375,
+      "sources": [
+        "percussive/horse_002.wav"
+      ],
+      "event_id": "event_04",
+      "event_type": "马嘶效声",
+      "difficulty": "L1",
+      "pitch_note": "",
+      "evidence": "尖锐、带噪并有大幅音高起伏，形成马嘶效声。"
+    },
+    {
+      "track_id": "strip_01",
+      "start_sample": 1090598,
+      "end_sample": 1206060,
+      "start_sec": 22.720791666666667,
+      "end_sec": 25.12625,
+      "sources": [
+        "legato&slide&glissando/legato&slide_up_f_001.wav"
+      ],
+      "event_id": "event_05",
+      "event_type": "滑音",
+      "difficulty": "L1",
+      "pitch_note": "A4",
+      "evidence": "音高连续上行，末尾落定在 A4 附近。",
+      "gt_midi": 69.26732845250464
+    },
+    {
+      "track_id": "strip_01",
+      "start_sample": 1239660,
+      "end_sample": 1387973,
+      "start_sec": 25.82625,
+      "end_sec": 28.916104166666667,
+      "sources": [
+        "diangong/diangong_m_005.wav",
+        "diangong/diangong_m_019.wav"
+      ],
+      "event_id": "event_06",
+      "event_type": "垫弓",
+      "difficulty": "L2",
+      "pitch_note": "",
+      "evidence": "两例带延续弓弦声的弹性托垫发音。",
+      "hit_bounds": [
+        [
+          25.82625,
+          27.309458333333332
+        ],
+        [
+          27.559458333333332,
+          28.916104166666667
+        ]
+      ]
+    }
+  ]
+}

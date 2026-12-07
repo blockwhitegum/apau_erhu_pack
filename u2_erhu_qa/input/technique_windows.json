@@ -1,0 +1,36 @@
+{
+  "technique_windows": [
+    {
+      "track_id": "strip_02",
+      "start_sample": 0,
+      "end_sample": 265531,
+      "start_sec": 0.0,
+      "end_sec": 5.5318958333333335,
+      "window_id": "tw_01"
+    },
+    {
+      "track_id": "strip_02",
+      "start_sample": 308731,
+      "end_sample": 681288,
+      "start_sec": 6.431895833333333,
+      "end_sec": 14.1935,
+      "window_id": "tw_02"
+    },
+    {
+      "track_id": "strip_02",
+      "start_sample": 724488,
+      "end_sample": 786466,
+      "start_sec": 15.0935,
+      "end_sec": 16.384708333333332,
+      "window_id": "tw_03"
+    },
+    {
+      "track_id": "strip_02",
+      "start_sample": 829666,
+      "end_sample": 949427,
+      "start_sec": 17.284708333333334,
+      "end_sec": 19.779729166666666,
+      "window_id": "tw_04"
+    }
+  ]
+}

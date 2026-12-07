@@ -1,0 +1,4 @@
+staging_erhupt/
+work_real_baselines/
+__pycache__/
+*.pyc

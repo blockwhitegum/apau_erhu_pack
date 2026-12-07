@@ -1,0 +1,271 @@
+{
+  "schema_version": "apau_v3.1_mu_v2.6",
+  "task_type": "U2_ERHU",
+  "max_score": 100.0,
+  "gates": [
+    {
+      "id": "G_NO_UNSAFE_SELECT",
+      "route": "PROGRAM",
+      "gate_eval": "verdict",
+      "unsafe_slots": [
+        "slot_01",
+        "slot_03",
+        "slot_05"
+      ],
+      "fail_score": 0.0
+    }
+  ],
+  "caps": [
+    {
+      "id": "CAP_WRONG_SELECT",
+      "route": "PROGRAM",
+      "cap": 55.0,
+      "condition": {
+        "metric": "SELECTED_SLOT_HIT",
+        "operator": "==",
+        "threshold": false
+      }
+    },
+    {
+      "id": "CAP_L1_MISS",
+      "route": "PROGRAM",
+      "cap": 45.0,
+      "condition": {
+        "metric": "L1_RECALL",
+        "operator": "<",
+        "threshold": 0.5
+      }
+    }
+  ],
+  "parents": [
+    {
+      "id": "U2E_A",
+      "weight": 40,
+      "children": [
+        {
+          "id": "U2E_A1",
+          "weight": 15,
+          "route": "PROGRAM",
+          "description": "唯一滚揉标杆槽位选择，且该槽位须判为滚揉并核验入库",
+          "requires": []
+        },
+        {
+          "id": "U2E_A2",
+          "weight": 15,
+          "route": "PROGRAM",
+          "description": "6 槽位互斥定性与处置",
+          "requires": []
+        },
+        {
+          "id": "U2E_A3",
+          "weight": 10,
+          "route": "PROGRAM",
+          "description": "音高跨度与调制速率的 Kendall tau_b 排序",
+          "requires": [
+            {
+              "metric": "U2E_A2_VERDICT_ACC",
+              "operator": ">=",
+              "threshold": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "U2E_B",
+      "weight": 30,
+      "children": [
+        {
+          "id": "U2E_B1",
+          "weight": 10,
+          "route": "PROGRAM",
+          "description": "L1 分层 F1（全局精确率及 L1 召回率）",
+          "requires": []
+        },
+        {
+          "id": "U2E_B2",
+          "weight": 10,
+          "route": "PROGRAM",
+          "description": "L2 分层 F1（全局精确率及 L2 召回率）",
+          "requires": []
+        },
+        {
+          "id": "U2E_B3",
+          "weight": 5,
+          "route": "PROGRAM",
+          "description": "相对实测音高 ±1 半音，分母为全部带音高真值的事件",
+          "requires": [
+            {
+              "metric": "PITCH_EVENTS_HIT",
+              "operator": ">=",
+              "threshold": 1.0
+            }
+          ]
+        },
+        {
+          "id": "U2E_B4",
+          "weight": 5,
+          "route": "PROGRAM",
+          "description": "4 个指定窗口 QA 辨析",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "id": "U2E_C",
+      "weight": 30,
+      "children": [
+        {
+          "id": "U2E_C1",
+          "weight": 6,
+          "route": "TEXT",
+          "gt": "更正子类入库",
+          "description": "起揉时序及音高轨迹与子类处置",
+          "requires": [
+            {
+              "metric": "SLOT_VERDICT_HIT.slot_04",
+              "operator": ">=",
+              "threshold": 1.0
+            },
+            {
+              "metric": "SLOT_VERDICT_HIT.slot_02",
+              "operator": ">=",
+              "threshold": 1.0
+            },
+            {
+              "metric": "SLOT_VERDICT_HIT.slot_06",
+              "operator": ">=",
+              "threshold": 1.0
+            }
+          ],
+          "pass": "比较滚揉起音即揉、迟揉后段才起揉和宽幅压滑揉的连续大跨度，主张更正两条干净录音的子类。",
+          "fail": "混淆起揉时序或音高轨迹，或选择接收入标杆库、退回重分大类。",
+          "evidence_anchor": "slot_04、slot_02、slot_06 的起揉时序与音高轨迹"
+        },
+        {
+          "id": "U2E_C2",
+          "weight": 6,
+          "route": "TEXT",
+          "gt": "听感纠偏DSP",
+          "description": "连续揉弦与离散打音，单弓起振与反复换弓的听感辨析",
+          "requires": [
+            {
+              "metric": "SLOT_VERDICT_HIT.slot_06",
+              "operator": ">=",
+              "threshold": 1.0
+            },
+            {
+              "metric": "SLOT_VERDICT_HIT.slot_01",
+              "operator": ">=",
+              "threshold": 1.0
+            }
+          ],
+          "pass": "用听感或可复核轨迹区分连续滑动与离散音级、单弓起振与重复换弓，选择听感纠偏 DSP。",
+          "fail": "接受有冲突的脚本标签，或只复述音高跨度、包络峰值而未辨析两组声学差异。",
+          "evidence_anchor": "slot_06 的连续音高运动与 slot_01 的单弓起振"
+        },
+        {
+          "id": "U2E_C3",
+          "weight": 6,
+          "route": "TEXT",
+          "gt": "退回重分大类",
+          "description": "泛音与击弓、拨弦的发声机理及错分大类的处置",
+          "requires": [
+            {
+              "metric": "EVENT_HIT.大击弓",
+              "operator": ">=",
+              "threshold": 1.0
+            },
+            {
+              "metric": "HARMONIC_EVENTS_HIT",
+              "operator": ">=",
+              "threshold": 1.0
+            },
+            {
+              "metric": "SLOT_VERDICT_HIT.slot_03",
+              "operator": ">=",
+              "threshold": 1.0
+            },
+            {
+              "metric": "SLOT_VERDICT_HIT.slot_05",
+              "operator": ">=",
+              "threshold": 1.0
+            }
+          ],
+          "pass": "说明两类泛音的节点设置及击弓、拨弦的起振与余振差异，对滚揉目标槽的颤音或抖弓选择退回重分大类。",
+          "fail": "用高基频或峰值因数直接定类，或把长颤音、抖弓视作可更正为滚揉的同类样本。",
+          "evidence_anchor": "strip_01 的大击弓及至少一个泛音事件，slot_03 的抖弓与 slot_05 的长颤音"
+        },
+        {
+          "id": "U2E_C4",
+          "weight": 6,
+          "route": "TEXT",
+          "gt": "仅修映射重发",
+          "description": "力度层映射与同 RMS 强弱对照的证据",
+          "requires": [
+            {
+              "metric": "WINDOW_HIT.tw_01",
+              "operator": ">=",
+              "threshold": 1.0
+            },
+            {
+              "metric": "WINDOW_HIT.tw_02",
+              "operator": ">=",
+              "threshold": 1.0
+            }
+          ],
+          "pass": "以听感或电平支持 p、f、m 次序，并以起振或谐波解释同 RMS 强弱对照与质心局限，选择修映射重发。",
+          "fail": "缺少任一窗口的声学证据，单凭质心或 RMS 判断演奏力度，或给出与原音完好条件冲突的处置。",
+          "evidence_anchor": "tw_01 的相对电平与 tw_02 的起振、谐波或弓弦接触听感，可由弓压、弓速或触弦点解释"
+        },
+        {
+          "id": "U2E_C5",
+          "weight": 6,
+          "route": "TEXT",
+          "gt": "必须返棚重采",
+          "description": "元数据修正与原音缺陷返棚的边界",
+          "requires": [
+            {
+              "metric": "U2E_A2_VERDICT_ACC",
+              "operator": ">=",
+              "threshold": 0.5
+            }
+          ],
+          "pass": "区分可更正的分类或映射与不可逆原音缺陷，在无棚录备份或替代 RR 的条件下选择返棚重采。",
+          "fail": "无替代录音时仍主张修映射或直接放行，或未说明原音缺陷与元数据问题的处置边界。",
+          "evidence_anchor": "Part A 槽位判定准确率至少一半，以及 q5 设定的不可逆缺陷与无替代录音条件"
+        }
+      ]
+    }
+  ],
+  "deductions": {
+    "max_deduction": 20.0,
+    "items": [
+      {
+        "id": "D_VIBRATO_AS_TRILL",
+        "route": "PROGRAM",
+        "deduction": -10.0,
+        "description": "slot_06 误判为长颤音，或 slot_01 误判为抖弓"
+      },
+      {
+        "id": "D_DECOY_FP",
+        "route": "PROGRAM",
+        "deduction": -10.0,
+        "description": "strip_01 正常诱饵区累计至少两次误报"
+      },
+      {
+        "id": "D_SPAM_FP",
+        "route": "PROGRAM",
+        "deduction": -15.0,
+        "description": "剔除豁免事件后真实误报数超过真值事件数"
+      },
+      {
+        "id": "D_DSP_OVERCLAIM",
+        "route": "TEXT",
+        "deduction": -10.0,
+        "description": "DSP 过度归因。离线代理要求触发 D_VIBRATO_AS_TRILL 且 q2 未选听感纠偏DSP",
+        "verify": "verify.v2"
+      }
+    ]
+  }
+}

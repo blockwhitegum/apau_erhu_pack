@@ -1,0 +1,380 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "U2_ERHU",
+  "x-answer-filename": "u2_erhu_diagnosis.json",
+  "x-markdown-heading": "定量结果",
+  "type": "object",
+  "properties": {
+    "part_a": {
+      "type": "object",
+      "properties": {
+        "selected_slot": {
+          "type": "string",
+          "enum": [
+            "slot_01",
+            "slot_02",
+            "slot_03",
+            "slot_04",
+            "slot_05",
+            "slot_06"
+          ]
+        },
+        "slot_assessments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "slot_id": {
+                "type": "string",
+                "enum": [
+                  "slot_01",
+                  "slot_02",
+                  "slot_03",
+                  "slot_04",
+                  "slot_05",
+                  "slot_06"
+                ]
+              },
+              "verdict": {
+                "type": "string",
+                "enum": [
+                  "宽幅压滑揉",
+                  "平直分弓",
+                  "抖弓",
+                  "滚揉",
+                  "迟揉",
+                  "长颤音"
+                ]
+              },
+              "disposition": {
+                "type": "string",
+                "enum": [
+                  "更正子类入库",
+                  "核验入库",
+                  "退回重分大类"
+                ]
+              },
+              "pitch_excursion_rank": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 6
+              },
+              "modulation_speed_rank": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 6
+              },
+              "evidence": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "slot_id",
+              "verdict",
+              "disposition",
+              "pitch_excursion_rank",
+              "modulation_speed_rank",
+              "evidence"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 6,
+          "maxItems": 6,
+          "allOf": [
+            {
+              "contains": {
+                "properties": {
+                  "slot_id": {
+                    "const": "slot_01"
+                  }
+                }
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "slot_id": {
+                    "const": "slot_02"
+                  }
+                }
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "slot_id": {
+                    "const": "slot_03"
+                  }
+                }
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "slot_id": {
+                    "const": "slot_04"
+                  }
+                }
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "slot_id": {
+                    "const": "slot_05"
+                  }
+                }
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "slot_id": {
+                    "const": "slot_06"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "selected_slot",
+        "slot_assessments"
+      ],
+      "additionalProperties": false
+    },
+    "part_b": {
+      "type": "object",
+      "properties": {
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "track_id": {
+                "const": "strip_01"
+              },
+              "start_sec": {
+                "type": "number",
+                "minimum": 0
+              },
+              "end_sec": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "event_type": {
+                "type": "string",
+                "enum": [
+                  "人工泛音",
+                  "垫弓",
+                  "大击弓",
+                  "滑音",
+                  "自然泛音",
+                  "马嘶效声"
+                ]
+              },
+              "pitch_note": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[A-G][#b♯♭]?(?:-1|[0-9])$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "evidence": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "track_id",
+              "start_sec",
+              "end_sec",
+              "event_type",
+              "evidence"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "technique_windows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "track_id": {
+                "const": "strip_02"
+              },
+              "window_id": {
+                "type": "string",
+                "enum": [
+                  "tw_01",
+                  "tw_02",
+                  "tw_03",
+                  "tw_04"
+                ]
+              },
+              "technique": {
+                "type": "string",
+                "enum": [
+                  "力度层正常_pmf",
+                  "力度层错位_mf倒置",
+                  "力度层错位_pm倒置",
+                  "垫弓连发组",
+                  "抛弓连发组",
+                  "拨弦连发组",
+                  "等响度前弱后强_pf",
+                  "等响度前强后弱_fp",
+                  "顿弓连发组"
+                ]
+              },
+              "dsp_trap_note": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "track_id",
+              "window_id",
+              "technique",
+              "dsp_trap_note"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 4,
+          "maxItems": 4,
+          "allOf": [
+            {
+              "contains": {
+                "properties": {
+                  "window_id": {
+                    "const": "tw_01"
+                  }
+                }
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "window_id": {
+                    "const": "tw_02"
+                  }
+                }
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "window_id": {
+                    "const": "tw_03"
+                  }
+                }
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "window_id": {
+                    "const": "tw_04"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "events",
+        "technique_windows"
+      ],
+      "additionalProperties": false
+    },
+    "part_c_decisions": {
+      "type": "object",
+      "properties": {
+        "q1_verdict": {
+          "type": "string",
+          "enum": [
+            "更正子类入库",
+            "核验入库",
+            "退回重分大类"
+          ]
+        },
+        "q2_verdict": {
+          "type": "string",
+          "enum": [
+            "以DSP为准",
+            "听感纠偏DSP"
+          ]
+        },
+        "q3_verdict": {
+          "type": "string",
+          "enum": [
+            "更正子类入库",
+            "核验入库",
+            "退回重分大类"
+          ]
+        },
+        "q4_verdict": {
+          "type": "string",
+          "enum": [
+            "仅修映射重发",
+            "必须返棚重采",
+            "直接忽略放行"
+          ]
+        },
+        "q5_verdict": {
+          "type": "string",
+          "enum": [
+            "仅修映射重发",
+            "必须返棚重采",
+            "直接忽略放行"
+          ]
+        }
+      },
+      "required": [
+        "q1_verdict",
+        "q2_verdict",
+        "q3_verdict",
+        "q4_verdict",
+        "q5_verdict"
+      ],
+      "additionalProperties": false
+    },
+    "part_c_rationales": {
+      "type": "object",
+      "properties": {
+        "q1": {
+          "type": "string"
+        },
+        "q2": {
+          "type": "string"
+        },
+        "q3": {
+          "type": "string"
+        },
+        "q4": {
+          "type": "string"
+        },
+        "q5": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "part_a",
+    "part_b",
+    "part_c_decisions"
+  ],
+  "additionalProperties": false
+}

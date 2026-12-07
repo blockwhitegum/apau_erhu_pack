@@ -1,0 +1,28 @@
+{
+  "technique_windows": [
+    {
+      "track_id": "strip_02",
+      "window_id": "tw_01",
+      "technique": "力度层错位_mf倒置",
+      "dsp_trap_note": "同音高层由弱转强再回落，原厂相对电平与听感支持 p、f、m。"
+    },
+    {
+      "track_id": "strip_02",
+      "window_id": "tw_02",
+      "technique": "等响度前强后弱_fp",
+      "dsp_trap_note": "两段均为 -20.00 dBFS RMS，K 加权响度略有差异。前音咬弦瞬态及高频谐波更强，可结合弓压、弓速或触弦点解释强弱差异。"
+    },
+    {
+      "track_id": "strip_02",
+      "window_id": "tw_03",
+      "technique": "拨弦连发组",
+      "dsp_trap_note": "三次短促起振并自由衰减，符合拨弦触弦方式。"
+    },
+    {
+      "track_id": "strip_02",
+      "window_id": "tw_04",
+      "technique": "抛弓连发组",
+      "dsp_trap_note": "三次试音内可听到由弓回弹引出的跳弓脉冲。"
+    }
+  ]
+}

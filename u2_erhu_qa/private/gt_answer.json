@@ -1,0 +1,147 @@
+{
+  "part_a": {
+    "selected_slot": "slot_04",
+    "slot_assessments": [
+      {
+        "slot_id": "slot_01",
+        "verdict": "平直分弓",
+        "disposition": "退回重分大类",
+        "pitch_excursion_rank": 5,
+        "modulation_speed_rank": 6,
+        "evidence": "主音平直；包络波动随单弓起振，缺少周期性揉弦或换弓。"
+      },
+      {
+        "slot_id": "slot_02",
+        "verdict": "迟揉",
+        "disposition": "更正子类入库",
+        "pitch_excursion_rank": 4,
+        "modulation_speed_rank": 3,
+        "evidence": "前段平直，后段才出现规则的音高起伏。"
+      },
+      {
+        "slot_id": "slot_03",
+        "verdict": "抖弓",
+        "disposition": "退回重分大类",
+        "pitch_excursion_rank": 5,
+        "modulation_speed_rank": 1,
+        "evidence": "音高稳定，右手快速换弓的脉冲清楚。"
+      },
+      {
+        "slot_id": "slot_04",
+        "verdict": "滚揉",
+        "disposition": "核验入库",
+        "pitch_excursion_rank": 3,
+        "modulation_speed_rank": 3,
+        "evidence": "起音即揉，主音两侧有平滑、近似对称的音高起伏。"
+      },
+      {
+        "slot_id": "slot_05",
+        "verdict": "长颤音",
+        "disposition": "退回重分大类",
+        "pitch_excursion_rank": 1,
+        "modulation_speed_rank": 2,
+        "evidence": "可听到快速反复的离散音级和打音。"
+      },
+      {
+        "slot_id": "slot_06",
+        "verdict": "宽幅压滑揉",
+        "disposition": "更正子类入库",
+        "pitch_excursion_rank": 1,
+        "modulation_speed_rank": 3,
+        "evidence": "音高跨幅大，压弦和滑指形成连续轨迹。"
+      }
+    ]
+  },
+  "part_b": {
+    "events": [
+      {
+        "track_id": "strip_01",
+        "start_sec": 3.4629375,
+        "end_sec": 4.600458333333333,
+        "event_type": "自然泛音",
+        "pitch_note": "A5",
+        "evidence": "持续高音清透集中，音色符合空弦节点泛音。"
+      },
+      {
+        "track_id": "strip_01",
+        "start_sec": 5.300458333333333,
+        "end_sec": 7.487145833333333,
+        "event_type": "大击弓",
+        "pitch_note": null,
+        "evidence": "两次明显撞击，起音后都有腔体及弦共鸣。"
+      },
+      {
+        "track_id": "strip_01",
+        "start_sec": 12.158520833333334,
+        "end_sec": 13.178666666666667,
+        "event_type": "人工泛音",
+        "pitch_note": "G6",
+        "evidence": "高基频持续音带按弦和松香起振质感，符合人工节点泛音。"
+      },
+      {
+        "track_id": "strip_01",
+        "start_sec": 13.878666666666666,
+        "end_sec": 16.9124375,
+        "event_type": "马嘶效声",
+        "pitch_note": null,
+        "evidence": "尖锐、带噪并有大幅音高起伏，形成马嘶效声。"
+      },
+      {
+        "track_id": "strip_01",
+        "start_sec": 22.720791666666667,
+        "end_sec": 25.12625,
+        "event_type": "滑音",
+        "pitch_note": "A4",
+        "evidence": "音高连续上行，末尾落定在 A4 附近。"
+      },
+      {
+        "track_id": "strip_01",
+        "start_sec": 25.82625,
+        "end_sec": 28.916104166666667,
+        "event_type": "垫弓",
+        "pitch_note": null,
+        "evidence": "两例带延续弓弦声的弹性托垫发音。"
+      }
+    ],
+    "technique_windows": [
+      {
+        "track_id": "strip_02",
+        "window_id": "tw_01",
+        "technique": "力度层错位_mf倒置",
+        "dsp_trap_note": "同音高层由弱转强再回落，原厂相对电平与听感支持 p、f、m。"
+      },
+      {
+        "track_id": "strip_02",
+        "window_id": "tw_02",
+        "technique": "等响度前强后弱_fp",
+        "dsp_trap_note": "两段均为 -20.00 dBFS RMS，K 加权响度略有差异。前音咬弦瞬态及高频谐波更强，可结合弓压、弓速或触弦点解释强弱差异。"
+      },
+      {
+        "track_id": "strip_02",
+        "window_id": "tw_03",
+        "technique": "拨弦连发组",
+        "dsp_trap_note": "三次短促起振并自由衰减，符合拨弦触弦方式。"
+      },
+      {
+        "track_id": "strip_02",
+        "window_id": "tw_04",
+        "technique": "抛弓连发组",
+        "dsp_trap_note": "三次试音内可听到由弓回弹引出的跳弓脉冲。"
+      }
+    ]
+  },
+  "part_c_decisions": {
+    "q1_verdict": "更正子类入库",
+    "q2_verdict": "听感纠偏DSP",
+    "q3_verdict": "退回重分大类",
+    "q4_verdict": "仅修映射重发",
+    "q5_verdict": "必须返棚重采"
+  },
+  "part_c_rationales": {
+    "q1": "slot_04 起音即有平滑的对称滚动。slot_02 的前段平直，后段才出现周期性揉弦。slot_06 的连续压滑轨迹更宽。后二者干净可用，保留录音并更正揉弦子类。",
+    "q2": "宽幅压滑揉容易越过音高跨度阈值，仍有可追踪的连续运动。长颤音反复回到离散的两个音级。强分弓的单弓起振可让包络峰值频率上升；抖弓由可重复辨认的换弓脉冲产生。",
+    "q3": "自然泛音在空弦节点发音，人工泛音先按弦再设节点；高 F0 无法区分运指，谐波和起振质感可辅助。击弓的撞击带弓弦及共鸣腔余振，拨弦的瞬态后接自由衰减。滚揉槽内的抖弓与长颤音应退回重分大类。",
+    "q4": "tw_01 的强层在中层之前，听感与相对 RMS 电平都支持 p、f、m。tw_02 两段均为 -20.00 dBFS RMS，K 加权响度略有差异。前段咬弦瞬态、峰值因数和高频谐波更强，可由弓压、弓速或触弦点解释。频谱质心只概括能量分布，力度层应修正映射后重发。",
+    "q5": "错标签、力度层颠倒且原音完好时，可更新分类与映射。串音、削波或截尾不可逆且无棚录备份或替代 RR 时，须返棚重采。"
+  }
+}
